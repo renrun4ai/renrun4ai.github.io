@@ -267,11 +267,11 @@
         <div class="w-40 sm:w-[200px] shrink-0 mx-auto sm:mx-0">
           <div
             class="portrait-wrap relative rounded-lg overflow-hidden border border-hairline bg-slate-50 aspect-[3/4] cursor-pointer group shadow-xs"
-            onclick="document.getElementById('photo-upload').click()"
-            title="点击上传本地证件照预览 / Click to upload photo"
+            
+            title="张仁润 Renrun Zhang"
           >
             <!-- Clean Placeholder SVG when no photo uploaded -->
-            <div id="portrait-placeholder" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-slate-50 to-slate-100">
+            <div id="portrait-placeholder" class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-slate-50 to-slate-100">
               <svg class="w-16 h-16 text-slate-300 mb-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
               </svg>
@@ -281,9 +281,9 @@
             <!-- Uploaded Image Preview -->
             <img
               id="portrait-img"
-              src=""
+              src="portrait.jpg"
               alt="Renrun Zhang Portrait"
-              class="hidden w-full h-full object-cover object-top"
+              class="w-full h-full object-cover object-top"
             />
 
             <!-- Hover Overlay -->
