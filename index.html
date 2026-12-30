@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>张仁润 Renrun Zhang | Academic Homepage & Web Resume</title>
+
+  <!-- Google Fonts: Inter, Newsreader (editorial serif accents), Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#1f2328',
+            muted: '#59636e',
+            subtle: '#8b949e',
+            hairline: '#e5e7eb',
+            academic: '#255290',
+            'academic-hover': '#1a3c6b',
+          },
+          fontFamily: {
+            sans: ['Inter', '"Noto Sans SC"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', '"Noto Sans SC"', 'Georgia', 'serif'],
+          },
+          maxWidth: {
+            page: '820px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and crisp typography */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #1f2328;
+      font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      line-height: 1.65;
+    }
+
+    /* Tabular numerals for crisp date alignment */
+    .tnum {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Academic link styling matching minimalist scholar pages */
+    a.acad-link {
+      color: #255290;
+      text-decoration: none;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a.acad-link:hover {
+      color: #1a3c6b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    /* Subtle section divider */
+    .section-title {
+      font-family: 'Newsreader', 'Noto Sans SC', Georgia, serif;
+      font-size: 1.375rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #1f2328;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Subtle badge style for [In preparation] / [Conference] */
+    .pub-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #255290;
+      font-weight: 500;
+      margin-right: 0.5rem;
+      text-decoration: none;
+    }
+    .pub-badge:hover {
+      text-decoration: underline;
+    }
+
+    /* Photo upload hover overlay */
+    .portrait-wrap:hover .portrait-overlay {
+      opacity: 1;
+    }
+
+    /* Collapsible details styling */
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Toast message styling (no alert() used) */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Clean Print / PDF export rules */
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.45;
+        color: #111827;
+      }
+      header.sticky,
+      .no-print,
+      .portrait-overlay,
+      footer .footer-actions {
+        display: none !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+      }
+      section {
+        margin-bottom: 1.25rem !important;
+        page-break-inside: avoid;
+      }
+      .section-title {
+        font-size: 13pt;
+        margin-bottom: 0.6rem;
+        padding-bottom: 0.25rem;
+      }
+      a.acad-link {
+        color: #1f2328;
+        text-decoration: none;
+      }
+      details[open] > summary {
+        display: none;
+      }
+      .print-expand {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-ink">
+
+  <!-- Sticky Minimal Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-hairline">
+    <div class="max-w-page mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <!-- Brand Name -->
+      <a
+        href="#top"
+        class="font-serif font-semibold text-[1.05rem] tracking-tight text-ink hover:text-academic transition-colors whitespace-nowrap"
+        data-i18n="brand"
+      >
+        张仁润
+      </a>
+
+      <!-- Navigation Links + Language Toggle -->
+      <nav class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar">
+        <a href="#about" class="hidden md:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_about">关于</a>
+        <a href="#news" class="hidden sm:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_news">动态</a>
+        <a href="#publications" class="text-[0.85rem] sm:text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_pub">论文</a>
+        <a href="#education" class="hidden sm:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_edu">教育</a>
+        <a href="#research" class="text-[0.85rem] sm:text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_research">科研</a>
+        <a href="#experience" class="hidden md:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_exp">实践</a>
+        <a href="#honors" class="hidden lg:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_honors">荣誉</a>
+        <a href="#skills" class="hidden lg:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_skills">技能</a>
+
+        <!-- Seamless EN | 中文 Language Switcher -->
+        <div
+          class="flex items-center border border-hairline rounded-full p-0.5 text-[0.78rem] font-medium shrink-0 ml-1"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            id="btn-zh"
+            type="button"
+            onclick="setLanguage('zh')"
+            class="px-2.5 py-0.5 rounded-full transition-colors bg-ink text-white cursor-pointer"
+          >
+            中文
+          </button>
+          <button
+            id="btn-en"
+            type="button"
+            onclick="setLanguage('en')"
+            class="px-2.5 py-0.5 rounded-full transition-colors text-muted hover:text-ink cursor-pointer"
+          >
+            EN
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Centered Single-Column Container -->
+  <main id="top" class="max-w-page mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-16">
+
+    <!-- 1. HERO / ABOUT SECTION -->
+    <section id="about" class="mb-14">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-start gap-8 sm:gap-10">
+        <!-- Left Column: Name, Contact, Bio, Research Interests (~68%) -->
+        <div class="flex-1 min-w-0">
+          <h1 class="font-serif text-[2.1rem] sm:text-[2.45rem] font-semibold tracking-tight leading-tight text-ink mb-2">
+            <span data-i18n="hero_name">张仁润</span>
+            <span class="block sm:inline text-[1.15rem] sm:text-[1.35rem] font-normal text-muted sm:ml-2.5" data-i18n="hero_name_sub">Renrun Zhang</span>
+          </h1>
+
+          <!-- Subtitle / Target -->
+          <p class="text-[0.95rem] text-muted mb-3" data-i18n="hero_role">
+            美国罗格斯大学（Rutgers University）电气工程本科在读（GPA: 4.0/4.0）
+          </p>
+
+          <!-- Compact Contact Line -->
+          <div class="text-[0.875rem] text-muted flex flex-wrap items-center gap-x-2 gap-y-1 mb-5">
+            <button
+              type="button"
+              onclick="copyText('rz399@scarletmail.rutgers.edu')"
+              class="acad-link cursor-pointer text-left"
+              title="Click to copy email"
+            >rz399@scarletmail.rutgers.edu</button>
+            <span class="text-hairline select-none">·</span>
+            <span class="tnum" data-i18n="contact_phone">18321433312</span>
+            <span class="text-hairline select-none">·</span>
+            <span data-i18n="contact_wechat">微信: rrzrrz399</span>
+            <span class="text-hairline select-none">·</span>
+            <span data-i18n="contact_location">意向城市：上海及周边</span>
+          </div>
+
+          <!-- Bio Paragraph -->
+          <p class="text-[0.95rem] text-ink leading-[1.72] mb-4" data-i18n="hero_bio">
+            我目前是美国罗格斯大学（Rutgers University）电气工程（Electrical Engineering）专业大三本科生，预计 2028 年毕业，连续多个学期入选院长荣誉名单（Dean's List）。我的科研与工程实践聚焦于铁电半导体器件多物理场建模、边缘端深度学习推理加速与硬件电路调试。
+          </p>
+
+          <!-- Internship Target Callout -->
+          <p class="text-[0.92rem] text-ink leading-[1.68] bg-slate-50 border-l-2 border-academic pl-3.5 py-2 pr-3 rounded-r mb-5" data-i18n="hero_target">
+            <strong class="font-semibold text-ink">求职意向：</strong>2027年暑期实习 — 硬件测试、电子实验室助理、电气工程助理（上海及周边）。
+          </p>
+
+          <!-- Research Interests -->
+          <div>
+            <span class="text-[0.85rem] font-semibold uppercase tracking-wider text-muted block mb-1.5" data-i18n="interests_label">研究兴趣</span>
+            <p class="text-[0.92rem] text-ink" data-i18n="interests_list">
+              铁电器件与 TCAD 多物理场建模 · 嵌入式 AI 与 GPU 推理加速 · 模拟/数字电路设计与硬件测试
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Rounded Portrait Card with Local Upload Preview (~28%) -->
+        <div class="w-40 sm:w-[200px] shrink-0 mx-auto sm:mx-0">
+          <div
+            class="portrait-wrap relative rounded-lg overflow-hidden border border-hairline bg-slate-50 aspect-[3/4] cursor-pointer group shadow-xs"
+            onclick="document.getElementById('photo-upload').click()"
+            title="点击上传本地证件照预览 / Click to upload photo"
+          >
+            <!-- Clean Placeholder SVG when no photo uploaded -->
+            <div id="portrait-placeholder" class="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-slate-50 to-slate-100">
+              <svg class="w-16 h-16 text-slate-300 mb-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 2.239-7 5v1h14v-1c0-2.761-3.134-5-7-5z"/>
+              </svg>
+              <span class="text-[0.75rem] text-muted leading-snug" data-i18n="photo_hint">点击上传证件照<br/>（仅本地预览）</span>
+            </div>
+
+            <!-- Uploaded Image Preview -->
+            <img
+              id="portrait-img"
+              src=""
+              alt="Renrun Zhang Portrait"
+              class="hidden w-full h-full object-cover object-top"
+            />
+
+            <!-- Hover Overlay -->
+            <div class="portrait-overlay opacity-0 transition-opacity duration-200 absolute inset-0 bg-black/45 flex items-center justify-center p-3 text-center">
+              <span class="text-white text-[0.78rem] font-medium" data-i18n="photo_change">更换证件照</span>
+            </div>
+          </div>
+
+          <input
+            id="photo-upload"
+            type="file"
+            accept="image/*"
+            class="hidden"
+            onchange="handlePhotoUpload(event)"
+          />
+
+          <p class="text-[0.76rem] text-muted text-center mt-2 leading-snug" data-i18n="photo_caption">
+            张仁润 · 罗格斯大学
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NEWS SECTION -->
+    <section id="news" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_news">近期动态</h2>
+      <ul class="space-y-3 text-[0.92rem]">
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2026-07</span>
+          <span class="text-ink" data-i18n="news_1">在复旦大学开展铁电 HfO<sub>2</sub>/HZO 电容器多物理场 TCAD 建模研究，相关论文正在撰写中。</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2026-05</span>
+          <span class="text-ink" data-i18n="news_2">完成 NVIDIA Jetson AGX Orin 平台波前传感深度学习模型部署与 TensorRT 优化，单样本推理延迟由 2.40 ms 降至 1.49 ms。</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2025-09</span>
+          <span class="text-ink" data-i18n="news_3">加入罗格斯大学 RIEEE 电子社团（Electronics Club），参与模拟/数字 PCB 项目装配调试与 FPGA 技术培训。</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2025</span>
+          <span class="text-ink" data-i18n="news_4">凭借光伏-热电混合能量采集系统建模项目，获复旦大学创新创业竞赛 <strong>Creative Excellence Award</strong>。</span>
+        </li>
+      </ul>
+
+      <!-- Collapsible Earlier News -->
+      <details class="mt-3 group">
+        <summary class="text-[0.85rem] acad-link inline-flex items-center gap-1 select-none mt-1">
+          <span class="group-open:hidden" data-i18n="news_more">+ 查看更早动态</span>
+          <span class="hidden group-open:inline" data-i18n="news_less">− 收起更早动态</span>
+        </summary>
+        <ul class="space-y-3 text-[0.92rem] mt-3 pt-3 border-t border-hairline/70 print-expand">
+          <li class="flex flex-col sm:flex-row sm:gap-5">
+            <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2024-09</span>
+            <span class="text-ink" data-i18n="news_5">入读美国罗格斯大学（Rutgers University）电气工程本科项目，并连续多学期入选院长荣誉名单。</span>
+          </li>
+          <li class="flex flex-col sm:flex-row sm:gap-5">
+            <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2022</span>
+            <span class="text-ink" data-i18n="news_6">关于钙钛矿光伏材料机器学习筛选的合著论文发表于 <em>AIIPCC 2022</em> 国际会议。</span>
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- 3. PUBLICATIONS SECTION -->
+    <section id="publications" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_pub">论文发表</h2>
+      <ol class="space-y-5 text-[0.92rem] leading-[1.68]">
+        <li>
+          <p class="font-medium text-ink">
+            Coupled oxygen-vacancy and multidomain switching in Hf<sub>1-x</sub>Zr<sub>x</sub>O<sub>2</sub> ferroelectric capacitors
+          </p>
+          <p class="text-muted text-[0.88rem] mt-0.5">
+            <strong class="text-ink font-semibold">Renrun Zhang</strong>, Ziying Huang, Yuchen Li, and Hongliang Lu
+          </p>
+          <p class="text-muted text-[0.87rem] mt-0.5">
+            <span data-i18n="pub_1_venue">In preparation, 2026</span>
+          </p>
+          <div class="mt-1">
+            <span class="pub-badge">[In preparation]</span>
+          </div>
+        </li>
+
+        <li>
+          <p class="font-medium text-ink">
+            Identifying stable hybrid double perovskites with high-performance photovoltaic and thermal properties via machine learning
+          </p>
+          <p class="text-muted text-[0.88rem] mt-0.5">
+            <strong class="text-ink font-semibold">Renrun Zhang</strong>, and Yan Cen
+          </p>
+          <p class="text-muted text-[0.87rem] mt-0.5 italic">
+            In AIIPCC 2022; The Third International Conference on Artificial Intelligence, Information Processing and Cloud Computing, pp. 1–5. VDE, 2022.
+          </p>
+          <div class="mt-1">
+            <span class="pub-badge">[Conference]</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. EDUCATION SECTION -->
+    <section id="education" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_edu">教育背景</h2>
+      <div class="text-[0.92rem]">
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <h3 class="font-semibold text-ink text-[1rem]" data-i18n="edu_school">美国罗格斯大学（Rutgers University）</h3>
+          <span class="tnum text-[0.86rem] text-muted" data-i18n="edu_date">2024.09 – 至今（预计 2028 年毕业）</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-muted text-[0.89rem] mt-0.5">
+          <span data-i18n="edu_degree">电气工程本科（B.S. in Electrical Engineering）</span>
+          <span data-i18n="edu_loc">New Brunswick, NJ</span>
+        </div>
+        <ul class="list-disc pl-5 mt-2.5 space-y-1 text-ink">
+          <li data-i18n="edu_gpa"><strong>GPA:</strong> 4.0 / 4.0（已修学分：77），多学期入选院长荣誉名单（Dean's List）。</li>
+          <li data-i18n="edu_courses"><strong>相关课程：</strong>电路原理、数字逻辑设计、电子器件、信号与系统、计算机体系结构、概率与随机过程。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. RESEARCH SECTION -->
+    <section id="research" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_research">科研经历</h2>
+      <div class="space-y-7 text-[0.92rem]">
+
+        <!-- Project 1 -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink text-[0.98rem]" data-i18n="res_1_title">铁电 HfO<sub>2</sub>/HZO 电容器多物理场建模</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="res_1_date">2026.07 – 至今</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-[0.87rem] text-muted mt-0.5">
+            <span data-i18n="res_1_inst">复旦大学（Fudan University）</span>
+            <span data-i18n="res_1_loc">上海 / New Brunswick, NJ</span>
+          </div>
+          <ul class="list-disc pl-5 mt-2 space-y-1.5 text-ink" data-i18n="res_1_bullets">
+            <li>搭建基于物理机制的 TCAD 仿真框架，研究 HZO 铁电电容器的极化翻转、氧空位调控与漏电传输行为。</li>
+            <li>实现 Monte Carlo 成核限制翻转（MC-NLS）与陷阱辅助隧穿（TAT）模型，复现 P-E、PUND、漏电流及频率特性实验数据。</li>
+            <li>分析材料组分与器件性能的关系，相关论文正在撰写中（未发表）。</li>
+          </ul>
+        </div>
+
+        <!-- Project 2 -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink text-[0.98rem]" data-i18n="res_2_title">波前传感深度学习模型部署与 GPU 加速</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="res_2_date">2026.05 – 2026.06</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-[0.87rem] text-muted mt-0.5">
+            <span data-i18n="res_2_inst">复旦大学（Fudan University）</span>
+            <span data-i18n="res_2_loc">上海</span>
+          </div>
+          <ul class="list-disc pl-5 mt-2 space-y-1.5 text-ink" data-i18n="res_2_bullets">
+            <li>在 NVIDIA Jetson AGX Orin 平台完成从 PyTorch、ONNX 至 TensorRT 的端到端模型部署与调试，解决算子兼容性问题（如 LayerNormalization 替换与图优化）。</li>
+            <li>通过 TensorRT 引擎优化、CUDA Graph、异步数据传输与页锁定内存管理优化推理流程，将单样本推理延迟从 <strong>2.40 ms</strong> 降至 <strong>1.49 ms</strong>。</li>
+          </ul>
+        </div>
+
+        <!-- Project 3 -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink text-[0.98rem]" data-i18n="res_3_title">光伏-热电混合能量采集系统建模</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="res_3_date">2024.07 – 2025.12</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-[0.87rem] text-muted mt-0.5">
+            <span data-i18n="res_3_inst">复旦大学（Fudan University）</span>
+            <span data-i18n="res_3_loc">上海 / New Brunswick, NJ</span>
+          </div>
+          <ul class="list-disc pl-5 mt-2 space-y-1.5 text-ink" data-i18n="res_3_bullets">
+            <li>完成光伏-热电混合能量平台系统级模型搭建及结果分析，并在复旦大学创新创业竞赛中展示项目成果。</li>
+          </ul>
+        </div>
+
+        <!-- Project 4 -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink text-[0.98rem]" data-i18n="res_4_title">钙钛矿光伏材料机器学习研究</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="res_4_date">2021.07 – 2023.06</span>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-[0.87rem] text-muted mt-0.5">
+            <span data-i18n="res_4_inst">复旦大学（Fudan University）</span>
+            <span data-i18n="res_4_loc">上海</span>
+          </div>
+          <ul class="list-disc pl-5 mt-2 space-y-1.5 text-ink" data-i18n="res_4_bullets">
+            <li>搭建数据预处理、模型训练与评估流程；合著相关成果发表于 <em>AIIPCC 2022</em> 国际会议。</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. ENGINEERING PRACTICE / ACTIVITIES SECTION -->
+    <section id="experience" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_exp">工程实践与活动</h2>
+      <div class="space-y-6 text-[0.92rem]">
+
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink" data-i18n="exp_1_title">项目成员 · 罗格斯大学 RIEEE 电子社团</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="exp_1_date">2025.09 – 至今</span>
+          </div>
+          <ul class="list-disc pl-5 mt-1.5 space-y-1 text-ink" data-i18n="exp_1_bullets">
+            <li>参与由分立模拟与数字器件构成的 PCB 电子项目的装配与测试；更换电容并排查 LED 正向压降不匹配的问题，完成电路点亮。</li>
+            <li>参加放大器、数字逻辑和 FPGA 开发相关每周技术培训。</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink" data-i18n="exp_2_title">电路原理与数字逻辑课程实验</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="exp_2_date">罗格斯大学</span>
+          </div>
+          <ul class="list-disc pl-5 mt-1.5 space-y-1 text-ink" data-i18n="exp_2_bullets">
+            <li>搭建运放光控 LED 电路，使用示波器观察波形，使用 LTspice 进行电路仿真；通过实验验证电路功能并整理测试结果。</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink" data-i18n="exp_3_title">志愿者与成员 · 微电子学生社团</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="exp_3_date">2022.09 – 2023.06</span>
+          </div>
+          <p class="text-muted text-[0.87rem] mt-0.5" data-i18n="exp_3_sub">WLSA 上海学校（WLSA Shanghai Academy） · 上海</p>
+          <p class="text-ink mt-1" data-i18n="exp_3_desc">协助组织微电子与集成电路主题社团例会及技术讨论活动。</p>
+        </div>
+
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+            <h3 class="font-semibold text-ink" data-i18n="exp_4_title">团队负责人 · 复旦大学 BuQing 科研实习</h3>
+            <span class="tnum text-[0.85rem] text-muted shrink-0" data-i18n="exp_4_date">2021.07 – 2021.09</span>
+          </div>
+          <p class="text-ink mt-1" data-i18n="exp_4_desc">带领学生科研团队开展协作，负责研究方法梳理与最终技术报告撰写。</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. HONORS & AWARDS SECTION -->
+    <section id="honors" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_honors">荣誉与奖项</h2>
+      <ul class="space-y-2.5 text-[0.92rem]">
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem]">2024–2026</span>
+          <span class="text-ink" data-i18n="hon_1"><strong>罗格斯大学院长荣誉名单（Dean's List）</strong> — 多学期入选，EECE, Rutgers University</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem]">2025</span>
+          <span class="text-ink" data-i18n="hon_2"><strong>Creative Excellence Award</strong> — 复旦大学创新创业竞赛</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem]">2023</span>
+          <span class="text-ink" data-i18n="hon_3"><strong>National Bronze Award (Division 2)</strong> — AAPT Physics Bowl Contest</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem]">2023</span>
+          <span class="text-ink" data-i18n="hon_4"><strong>AP Scholar with Distinction</strong> — College Board</span>
+        </li>
+        <li class="flex flex-col sm:flex-row sm:gap-5">
+          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem]">2021</span>
+          <span class="text-ink" data-i18n="hon_5"><strong>优秀报告奖（Outstanding Report Award）</strong> — 复旦大学</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. SKILLS SECTION -->
+    <section id="skills" class="mb-14">
+      <h2 class="section-title" data-i18n="sec_skills">专业技能</h2>
+      <div class="space-y-3 text-[0.92rem]">
+        <div class="flex flex-col sm:flex-row sm:gap-4">
+          <span class="font-semibold text-ink shrink-0 sm:w-32" data-i18n="skill_1_label">硬件与测试</span>
+          <span class="text-ink" data-i18n="skill_1_val">基础焊接、面包板搭建、PCB 装配与调试；使用示波器、万用表进行基础测量，熟悉模拟及数字电路。</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:gap-4">
+          <span class="font-semibold text-ink shrink-0 sm:w-32" data-i18n="skill_2_label">工程工具</span>
+          <span class="text-ink" data-i18n="skill_2_val">LTspice 电路仿真、Vivado、Verilog、FPGA、Arduino、NVIDIA Jetson AGX Orin。</span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:gap-4">
+          <span class="font-semibold text-ink shrink-0 sm:w-32" data-i18n="skill_3_label">编程与数据</span>
+          <span class="text-ink" data-i18n="skill_3_val">Python、MATLAB、JavaScript、PyTorch、Codex (Vibe coding)；具备实验数据整理、机器学习/深度学习建模及技术文档撰写经验，可流畅阅读英文技术资料。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.84rem] text-muted">
+      <p>© 2026 Renrun Zhang · <span data-i18n="footer_note">使用极简学术风格排版</span></p>
+      <div class="footer-actions flex items-center gap-4">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="acad-link cursor-pointer font-medium"
+          data-i18n="btn_print"
+        >
+          打印 / 导出 PDF
+        </button>
+        <span class="text-hairline">·</span>
+        <a href="#top" class="acad-link" data-i18n="btn_top">返回顶部 ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Subtle Copy Confirmation Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 bg-ink text-white text-[0.82rem] px-3.5 py-2 rounded-md shadow-lg opacity-0 pointer-events-none translate-y-2"
+    role="status"
+    aria-live="polite"
+  >
+    Copied to clipboard
+  </div>
+
+  <!-- Bilingual Data & Interactive Logic -->
+  <script>
+    const translations = {
+      zh: {
+        brand: '张仁润',
+        nav_about: '关于',
+        nav_news: '动态',
+        nav_pub: '论文',
+        nav_edu: '教育',
+        nav_research: '科研',
+        nav_exp: '实践',
+        nav_honors: '荣誉',
+        nav_skills: '技能',
+        hero_name: '张仁润',
+        hero_name_sub: 'Renrun Zhang',
+        hero_role: '美国罗格斯大学（Rutgers University）电气工程本科在读（GPA: 4.0/4.0）',
+        contact_phone: '18321433312',
+        contact_wechat: '微信: rrzrrz399',
+        contact_location: '意向城市：上海及周边',
+        hero_bio:
+          '我目前是美国罗格斯大学（Rutgers University）电气工程（Electrical Engineering）专业大三本科生，预计 2028 年毕业，连续多个学期入选院长荣誉名单（Dean\'s List）。我的科研与工程实践聚焦于铁电半导体器件多物理场建模、边缘端深度学习推理加速与硬件电路调试。',
+        hero_target:
+          '<strong class="font-semibold text-ink">求职意向：</strong>2027年暑期实习 — 硬件测试、电子实验室助理、电气工程助理（上海及周边）。',
+        interests_label: '研究兴趣',
+        interests_list: '铁电器件与 TCAD 多物理场建模 · 嵌入式 AI 与 GPU 推理加速 · 模拟/数字电路设计与硬件测试',
+        photo_hint: '点击上传证件照<br/>（仅本地预览）',
+        photo_change: '更换证件照',
+        photo_caption: '张仁润 · 罗格斯大学',
+
+        sec_news: '近期动态',
+        news_1: '在复旦大学开展铁电 HfO<sub>2</sub>/HZO 电容器多物理场 TCAD 建模研究，相关论文正在撰写中。',
+        news_2: '完成 NVIDIA Jetson AGX Orin 平台波前传感深度学习模型部署与 TensorRT 优化，单样本推理延迟由 2.40 ms 降至 1.49 ms。',
+        news_3: '加入罗格斯大学 RIEEE 电子社团（Electronics Club），参与模拟/数字 PCB 项目装配调试与 FPGA 技术培训。',
+        news_4: '凭借光伏-热电混合能量采集系统建模项目，获复旦大学创新创业竞赛 <strong>Creative Excellence Award</strong>。',
+        news_more: '+ 查看更早动态',
+        news_less: '− 收起更早动态',
+        news_5: '入读美国罗格斯大学（Rutgers University）电气工程本科项目，并连续多学期入选院长荣誉名单。',
+        news_6: '关于钙钛矿光伏材料机器学习筛选的合著论文发表于 <em>AIIPCC 2022</em> 国际会议。',
+
+        sec_pub: '论文发表',
+        pub_1_venue: 'In preparation, 2026（撰写中）',
+
+        sec_edu: '教育背景',
+        edu_school: '美国罗格斯大学（Rutgers University）',
+        edu_date: '2024.09 – 至今（预计 2028 年毕业）',
+        edu_degree: '电气工程本科（B.S. in Electrical Engineering）',
+        edu_loc: 'New Brunswick, NJ',
+        edu_gpa: '<strong>GPA:</strong> 4.0 / 4.0（已修学分：77），多学期入选院长荣誉名单（Dean\'s List）。',
+        edu_courses: '<strong>相关课程：</strong>电路原理、数字逻辑设计、电子器件、信号与系统、计算机体系结构、概率与随机过程。',
+
+        sec_research: '科研经历',
+        res_1_title: '铁电 HfO<sub>2</sub>/HZO 电容器多物理场建模',
+        res_1_date: '2026.07 – 至今',
+        res_1_inst: '复旦大学（Fudan University）',
+        res_1_loc: '上海 / New Brunswick, NJ',
+        res_1_bullets:
+          '<li>搭建基于物理机制的 TCAD 仿真框架，研究 HZO 铁电电容器的极化翻转、氧空位调控与漏电传输行为。</li>' +
+          '<li>实现 Monte Carlo 成核限制翻转（MC-NLS）与陷阱辅助隧穿（TAT）模型，复现 P-E、PUND、漏电流及频率特性实验数据。</li>' +
+          '<li>建立 Hf<sub>1-x</sub>Zr<sub>x</sub>O<sub>2</sub> 合金组分相关参数化框架，分析材料组分与器件性能的关系；相关论文正在撰写中。</li>',
+
+        res_2_title: '波前传感深度学习模型部署与 GPU 加速',
+        res_2_date: '2026.05 – 2026.06',
+        res_2_inst: '复旦大学（Fudan University）',
+        res_2_loc: '上海',
+        res_2_bullets:
+          '<li>在 NVIDIA Jetson AGX Orin 平台完成从 PyTorch、ONNX 至 TensorRT 的端到端模型部署与调试，解决算子兼容性问题（如 LayerNormalization 替换与图优化）。</li>' +
+          '<li>通过 TensorRT 引擎优化、CUDA Graph、异步数据传输与页锁定内存管理优化推理流程，将单样本推理延迟从 <strong>2.40 ms</strong> 降至 <strong>1.49 ms</strong>。</li>',
+
+        res_3_title: '光伏-热电混合能量采集系统建模',
+        res_3_date: '2024.07 – 2025.12',
+        res_3_inst: '复旦大学（Fudan University）',
+        res_3_loc: '上海 / New Brunswick, NJ',
+        res_3_bullets:
+          '<li>完成光伏-热电混合能量平台系统级模型搭建及结果分析，并在复旦大学创新创业竞赛中展示项目成果。</li>',
+
+        res_4_title: '钙钛矿光伏材料机器学习研究',
+        res_4_date: '2021.07 – 2023.06',
+        res_4_inst: '复旦大学（Fudan University）',
+        res_4_loc: '上海',
+        res_4_bullets:
+          '<li>搭建数据预处理、模型训练与评估流程；合著相关成果发表于 <em>AIIPCC 2022</em> 国际会议。</li>',
+
+        sec_exp: '工程实践与活动',
+        exp_1_title: '项目成员 · 罗格斯大学 RIEEE 电子社团',
+        exp_1_date: '2025.09 – 至今',
+        exp_1_bullets:
+          '<li>参与由分立模拟与数字器件构成的 PCB 电子项目的装配与测试；更换电容并排查 LED 正向压降不匹配的问题，完成电路点亮。</li>' +
+          '<li>参加放大器、数字逻辑和 FPGA 开发相关每周技术培训。</li>',
+        exp_2_title: '电路原理与数字逻辑课程实验',
+        exp_2_date: '罗格斯大学',
+        exp_2_bullets:
+          '<li>搭建运放光控 LED 电路，使用示波器观察波形，使用 LTspice 进行电路仿真；通过实验验证电路功能并整理测试结果。</li>',
+        exp_3_title: '志愿者与成员 · 微电子学生社团',
+        exp_3_date: '2022.09 – 2023.06',
+        exp_3_sub: 'WLSA 上海学校（WLSA Shanghai Academy） · 上海',
+        exp_3_desc: '协助组织微电子与集成电路主题社团例会及技术讨论活动。',
+        exp_4_title: '团队负责人 · 复旦大学 BuQing 科研实习',
+        exp_4_date: '2021.07 – 2021.09',
+        exp_4_desc: '带领学生科研团队开展协作，负责研究方法梳理与最终技术报告撰写。',
+
+        sec_honors: '荣誉与奖项',
+        hon_1: '<strong>罗格斯大学院长荣誉名单（Dean\'s List）</strong> — 多学期入选，EECE, Rutgers University',
+        hon_2: '<strong>Creative Excellence Award</strong> — 复旦大学创新创业竞赛',
+        hon_3: '<strong>National Bronze Award (Division 2)</strong> — AAPT Physics Bowl Contest',
+        hon_4: '<strong>AP Scholar with Distinction</strong> — College Board',
+        hon_5: '<strong>优秀报告奖（Outstanding Report Award）</strong> — 复旦大学',
+
+        sec_skills: '专业技能',
+        skill_1_label: '硬件与测试',
+        skill_1_val: '基础焊接、面包板搭建、PCB 装配与调试；使用示波器、万用表进行基础测量，熟悉模拟及数字电路。',
+        skill_2_label: '工程工具',
+        skill_2_val: 'LTspice 电路仿真、Vivado、Verilog、FPGA、Arduino、NVIDIA Jetson AGX Orin。',
+        skill_3_label: '编程与数据',
+        skill_3_val: 'Python、MATLAB、JavaScript、PyTorch、Codex (Vibe coding)；具备实验数据整理、机器学习/深度学习建模及技术文档撰写经验，可流畅阅读英文技术资料。',
+
+        footer_note: '极简学术风格网页简历',
+        btn_print: '打印 / 导出 PDF',
+        btn_top: '返回顶部 ↑',
+        toast_copied: '已复制到剪贴板',
+      },
+      en: {
+        brand: 'Renrun Zhang',
+        nav_about: 'About',
+        nav_news: 'News',
+        nav_pub: 'Publications',
+        nav_edu: 'Education',
+        nav_research: 'Research',
+        nav_exp: 'Experience',
+        nav_honors: 'Honors',
+        nav_skills: 'Skills',
+        hero_name: 'Renrun Zhang',
+        hero_name_sub: '张仁润',
+        hero_role: 'B.S. Student in Electrical Engineering, Rutgers University (GPA: 4.0/4.0)',
+        contact_phone: '(+1) 732-642-4003',
+        contact_wechat: 'WeChat: rrzrrz399',
+        contact_location: 'New Brunswick, NJ',
+        hero_bio:
+          'I am a junior undergraduate student majoring in Electrical Engineering at Rutgers University (expected graduation: 2028), named to the Dean\'s List across multiple semesters. My research and engineering work focus on multiphysics TCAD modeling of ferroelectric semiconductor devices, edge deep learning deployment and GPU acceleration, and analog/digital circuit prototyping.',
+        hero_target:
+          '<strong class="font-semibold text-ink">Seeking:</strong> 2027 Summer Internship — Hardware Testing, Electronics Lab Assistant, or Electrical Engineering Assistant (Shanghai & surrounding areas).',
+        interests_label: 'Research Interests',
+        interests_list: 'Ferroelectric Devices & TCAD Modeling · Embedded AI & GPU Acceleration · Analog/Digital Circuit Design',
+        photo_hint: 'Click to upload photo<br/>(Local preview only)',
+        photo_change: 'Change photo',
+        photo_caption: 'Renrun Zhang · Rutgers University',
+
+        sec_news: 'News',
+        news_1: 'Conducting multiphysics TCAD modeling of ferroelectric HfO<sub>2</sub>/HZO capacitors at Fudan University; manuscript currently in preparation.',
+        news_2: 'Completed TensorRT deployment and GPU acceleration for wavefront sensing on NVIDIA Jetson AGX Orin, reducing single-sample latency from 2.40 ms to 1.49 ms.',
+        news_3: 'Joined the RIEEE Electronics Club at Rutgers University as a Project Member, assembling PCB projects and attending FPGA workshops.',
+        news_4: 'Awarded the <strong>Creative Excellence Award</strong> at the Fudan University Innovation & Entrepreneurship Competition.',
+        news_more: '+ Earlier news',
+        news_less: '− Hide earlier news',
+        news_5: 'Enrolled in the B.S. in Electrical Engineering program at Rutgers University; named to the Dean\'s List across multiple semesters.',
+        news_6: 'Co-authored paper on machine learning for hybrid double perovskites published at <em>AIIPCC 2022</em>.',
+
+        sec_pub: 'Publications',
+        pub_1_venue: 'In preparation, 2026',
+
+        sec_edu: 'Education',
+        edu_school: 'Rutgers University',
+        edu_date: 'Sep 2024 – Present (Expected 2028)',
+        edu_degree: 'Bachelor of Science in Electrical Engineering',
+        edu_loc: 'New Brunswick, NJ',
+        edu_gpa: '<strong>Cumulative GPA:</strong> 4.0 / 4.0 (Credits: 77). Dean\'s List multiple semesters.',
+        edu_courses: '<strong>Coursework:</strong> Multivariable Calculus, Differential Equations, Digital Logic Design, Computer Architecture & Assembly Language, Probability & Random Processes, Discrete Mathematics.',
+
+        sec_research: 'Research',
+        res_1_title: 'Multiphysics Modeling of Ferroelectric Hafnia (HfO<sub>2</sub>) Capacitors',
+        res_1_date: 'July 2026 – Present',
+        res_1_inst: 'Fudan University',
+        res_1_loc: 'Shanghai, China / New Brunswick, NJ',
+        res_1_bullets:
+          '<li>Developed a physics-based TCAD framework for HZO ferroelectric capacitors, modeling polarization switching, oxygen vacancy regulation, leakage transport, and ferroelectric domain evolution.</li>' +
+          '<li>Implemented Monte Carlo nucleation-limited switching (MC-NLS) and trap-assisted tunneling (TAT) models to reproduce experimental PE, PUND, leakage current, and frequency-dependent characteristics.</li>' +
+          '<li>Established a composition-dependent parameterization framework across Hf<sub>1-x</sub>Zr<sub>x</sub>O<sub>2</sub> alloys, capturing the relationship between oxygen vacancy concentration, phase stability, and ferroelectric properties.</li>' +
+          '<li>Performed zero-shot prediction and cross-material validation to analyze model transferability and identify intrinsic versus process-dependent performance limitations.</li>',
+
+        res_2_title: 'Deep Learning Model Deployment and GPU Acceleration for Wavefront Sensing',
+        res_2_date: 'May 2026 – June 2026',
+        res_2_inst: 'Fudan University',
+        res_2_loc: 'Shanghai, China',
+        res_2_bullets:
+          '<li>Developed an end-to-end deep learning deployment pipeline from PyTorch to ONNX and TensorRT for real-time wavefront sensing inference on NVIDIA Jetson AGX Orin, resolving compatibility issues including LayerNormalization replacement and operator-level graph optimization.</li>' +
+          '<li>Accelerated GPU inference through TensorRT engine optimization, CUDA Graph execution, asynchronous data transfer, and pinned memory management, reducing single-sample inference latency from <strong>2.40 ms</strong> to <strong>1.49 ms</strong>.</li>',
+
+        res_3_title: 'Solar-Thermoelectric Hybrid Energy-harvesting System Modeling',
+        res_3_date: 'July 2024 – December 2025',
+        res_3_inst: 'Fudan University',
+        res_3_loc: 'Shanghai, China / New Brunswick, NJ',
+        res_3_bullets:
+          '<li>Developed a system-level model of a solar-thermoelectric hybrid energy platform. Presented results in the Fudan University Innovation & Entrepreneurship Competition.</li>',
+
+        res_4_title: 'Artificial Intelligence for Discovery of Perovskites Photovoltaic Materials',
+        res_4_date: 'July 2021 – June 2023',
+        res_4_inst: 'Fudan University',
+        res_4_loc: 'Shanghai, China',
+        res_4_bullets:
+          '<li>Developed a machine learning workflow including data preprocessing, model training, and evaluation; co-authored paper published at <em>AIIPCC 2022</em>.</li>',
+
+        sec_exp: 'Engineering Practice & Activities',
+        exp_1_title: 'Project Member, RIEEE Electronics Club',
+        exp_1_date: 'Sep 2025 – Present',
+        exp_1_bullets:
+          '<li>Assembled and tested PCB-based electronics projects involving discrete analog and digital components; replaced capacitors and troubleshot LED forward voltage mismatch.</li>' +
+          '<li>Attended weekly technical workshops on amplifiers, digital logic, and FPGA development.</li>',
+        exp_2_title: 'Circuit Principles & Digital Logic Course Labs',
+        exp_2_date: 'Rutgers University',
+        exp_2_bullets:
+          '<li>Built an op-amp light-controlled LED circuit, observed waveforms via oscilloscope, simulated circuits in LTspice, and documented experimental validation results.</li>',
+        exp_3_title: 'Volunteer and Member, Micro-Electronics Student Club',
+        exp_3_date: 'Sep 2022 – June 2023',
+        exp_3_sub: 'WLSA Shanghai Academy · Shanghai, China',
+        exp_3_desc: 'Assisted in organizing club meetings and discussion sessions on microelectronics and integrated circuits.',
+        exp_4_title: 'Team Leader, Fudan BuQing Research Internship',
+        exp_4_date: 'July 2021 – Sep 2021',
+        exp_4_desc: 'Led a student research team and authored the final technical report summarizing research methodology and results.',
+
+        sec_honors: 'Honors & Awards',
+        hon_1: '<strong>Dean\'s List Multiple Semesters</strong> — EECE, Rutgers University',
+        hon_2: '<strong>Creative Excellence Award</strong> — Fudan University Innovation & Entrepreneurship Competition',
+        hon_3: '<strong>National Bronze Award (Division 2)</strong> — AAPT Physics Bowl Contest',
+        hon_4: '<strong>AP Scholar with Distinction</strong> — College Board',
+        hon_5: '<strong>Outstanding Report Award</strong> — Fudan University',
+
+        sec_skills: 'Skills',
+        skill_1_label: 'Hardware & Testing',
+        skill_1_val: 'Soldering, breadboard prototyping, PCB assembly & debugging, oscilloscope, multimeter, analog/digital circuits.',
+        skill_2_label: 'Engineering Tools',
+        skill_2_val: 'LTspice, Vivado, Verilog, FPGA, Arduino, NVIDIA Jetson AGX Orin.',
+        skill_3_label: 'Programming & Data',
+        skill_3_val: 'Python, MATLAB, JavaScript, PyTorch, Codex (Vibe coding), Machine Learning / Deep Learning Modeling, experimental data analysis & technical documentation.',
+
+        footer_note: 'Minimalist academic homepage',
+        btn_print: 'Print / Save as PDF',
+        btn_top: 'Back to top ↑',
+        toast_copied: 'Copied to clipboard',
+      }
+    };
+
+    let currentLang = 'zh';
+
+    // Switch seamlessly between Chinese and English without reloading
+    function setLanguage(lang) {
+      currentLang = lang;
+      const dict = translations[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Update switcher button styles
+      const btnZh = document.getElementById('btn-zh');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'zh') {
+        btnZh.className = 'px-2.5 py-0.5 rounded-full transition-colors bg-ink text-white cursor-pointer';
+        btnEn.className = 'px-2.5 py-0.5 rounded-full transition-colors text-muted hover:text-ink cursor-pointer';
+      } else {
+        btnEn.className = 'px-2.5 py-0.5 rounded-full transition-colors bg-ink text-white cursor-pointer';
+        btnZh.className = 'px-2.5 py-0.5 rounded-full transition-colors text-muted hover:text-ink cursor-pointer';
+      }
+    }
+
+    // Handle local portrait photo upload preview via FileReader
+    function handlePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById('portrait-img');
+        const placeholder = document.getElementById('portrait-placeholder');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Copy email helper using execCommand for iframe compatibility
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(translations[currentLang].toast_copied + ': ' + text);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
