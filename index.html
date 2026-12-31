@@ -175,7 +175,6 @@
       <!-- Navigation Links + Language Toggle -->
       <nav class="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar">
         <a href="#about" class="hidden md:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_about">关于</a>
-        <a href="#news" class="hidden sm:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_news">动态</a>
         <a href="#publications" class="text-[0.85rem] sm:text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_pub">论文</a>
         <a href="#education" class="hidden sm:inline-block text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_edu">教育</a>
         <a href="#research" class="text-[0.85rem] sm:text-[0.875rem] text-muted hover:text-ink transition-colors whitespace-nowrap" data-i18n="nav_research">科研</a>
@@ -306,48 +305,6 @@
         </div>
       </div>
     </section>
-
-    <!-- 2. NEWS SECTION -->
-    <section id="news" class="mb-14">
-      <h2 class="section-title" data-i18n="sec_news">近期动态</h2>
-      <ul class="space-y-3 text-[0.92rem]">
-        <li class="flex flex-col sm:flex-row sm:gap-5">
-          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2026-07</span>
-          <span class="text-ink" data-i18n="news_1">在复旦大学开展铁电 HfO<sub>2</sub>/HZO 电容器多物理场 TCAD 建模研究，相关论文正在撰写中。</span>
-        </li>
-        <li class="flex flex-col sm:flex-row sm:gap-5">
-          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2026-05</span>
-          <span class="text-ink" data-i18n="news_2">完成 NVIDIA Jetson AGX Orin 平台波前传感深度学习模型部署与 TensorRT 优化，单样本推理延迟由 2.40 ms 降至 1.49 ms。</span>
-        </li>
-        <li class="flex flex-col sm:flex-row sm:gap-5">
-          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2025-09</span>
-          <span class="text-ink" data-i18n="news_3">加入罗格斯大学 RIEEE 电子社团（Electronics Club），参与模拟/数字 PCB 项目装配调试与 FPGA 技术培训。</span>
-        </li>
-        <li class="flex flex-col sm:flex-row sm:gap-5">
-          <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2025</span>
-          <span class="text-ink" data-i18n="news_4">凭借光伏-热电混合能量采集系统建模项目，获复旦大学创新创业竞赛 <strong>Creative Excellence Award</strong>。</span>
-        </li>
-      </ul>
-
-      <!-- Collapsible Earlier News -->
-      <details class="mt-3 group">
-        <summary class="text-[0.85rem] acad-link inline-flex items-center gap-1 select-none mt-1">
-          <span class="group-open:hidden" data-i18n="news_more">+ 查看更早动态</span>
-          <span class="hidden group-open:inline" data-i18n="news_less">− 收起更早动态</span>
-        </summary>
-        <ul class="space-y-3 text-[0.92rem] mt-3 pt-3 border-t border-hairline/70 print-expand">
-          <li class="flex flex-col sm:flex-row sm:gap-5">
-            <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2024-09</span>
-            <span class="text-ink" data-i18n="news_5">入读美国罗格斯大学（Rutgers University）电气工程本科项目，并连续多学期入选院长荣誉名单。</span>
-          </li>
-          <li class="flex flex-col sm:flex-row sm:gap-5">
-            <span class="tnum text-muted shrink-0 sm:w-24 text-[0.86rem] pt-0.5">2022</span>
-            <span class="text-ink" data-i18n="news_6">关于钙钛矿光伏材料机器学习筛选的合著论文发表于 <em>AIIPCC 2022</em> 国际会议。</span>
-          </li>
-        </ul>
-      </details>
-    </section>
-
     <!-- 3. PUBLICATIONS SECTION -->
     <section id="publications" class="mb-14">
       <h2 class="section-title" data-i18n="sec_pub">论文发表</h2>
@@ -564,7 +521,7 @@
 
     <!-- Footer -->
     <footer class="pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-4 text-[0.84rem] text-muted">
-      <p>© 2026 Renrun Zhang · <span data-i18n="footer_note">使用极简学术风格排版</span></p>
+      <p>© 2026 Renrun Zhang</p>
       <div class="footer-actions flex items-center gap-4">
         <button
           type="button"
@@ -596,7 +553,6 @@
       zh: {
         brand: '张仁润',
         nav_about: '关于',
-        nav_news: '动态',
         nav_pub: '论文',
         nav_edu: '教育',
         nav_research: '科研',
@@ -618,8 +574,6 @@
         photo_hint: '点击上传证件照<br/>（仅本地预览）',
         photo_change: '更换证件照',
         photo_caption: '张仁润 · 罗格斯大学',
-
-        sec_news: '近期动态',
         news_1: '在复旦大学开展铁电 HfO<sub>2</sub>/HZO 电容器多物理场 TCAD 建模研究，相关论文正在撰写中。',
         news_2: '完成 NVIDIA Jetson AGX Orin 平台波前传感深度学习模型部署与 TensorRT 优化，单样本推理延迟由 2.40 ms 降至 1.49 ms。',
         news_3: '加入罗格斯大学 RIEEE 电子社团（Electronics Club），参与模拟/数字 PCB 项目装配调试与 FPGA 技术培训。',
@@ -703,8 +657,6 @@
         skill_2_val: 'LTspice 电路仿真、Vivado、Verilog、FPGA、Arduino、NVIDIA Jetson AGX Orin。',
         skill_3_label: '编程与数据',
         skill_3_val: 'Python、MATLAB、JavaScript、PyTorch、Codex (Vibe coding)；具备实验数据整理、机器学习/深度学习建模及技术文档撰写经验，可流畅阅读英文技术资料。',
-
-        footer_note: '极简学术风格网页简历',
         btn_print: '打印 / 导出 PDF',
         btn_top: '返回顶部 ↑',
         toast_copied: '已复制到剪贴板',
@@ -712,7 +664,6 @@
       en: {
         brand: 'Renrun Zhang',
         nav_about: 'About',
-        nav_news: 'News',
         nav_pub: 'Publications',
         nav_edu: 'Education',
         nav_research: 'Research',
@@ -734,8 +685,6 @@
         photo_hint: 'Click to upload photo<br/>(Local preview only)',
         photo_change: 'Change photo',
         photo_caption: 'Renrun Zhang · Rutgers University',
-
-        sec_news: 'News',
         news_1: 'Conducting multiphysics TCAD modeling of ferroelectric HfO<sub>2</sub>/HZO capacitors at Fudan University; manuscript currently in preparation.',
         news_2: 'Completed TensorRT deployment and GPU acceleration for wavefront sensing on NVIDIA Jetson AGX Orin, reducing single-sample latency from 2.40 ms to 1.49 ms.',
         news_3: 'Joined the RIEEE Electronics Club at Rutgers University as a Project Member, assembling PCB projects and attending FPGA workshops.',
@@ -820,8 +769,6 @@
         skill_2_val: 'LTspice, Vivado, Verilog, FPGA, Arduino, NVIDIA Jetson AGX Orin.',
         skill_3_label: 'Programming & Data',
         skill_3_val: 'Python, MATLAB, JavaScript, PyTorch, Codex (Vibe coding), Machine Learning / Deep Learning Modeling, experimental data analysis & technical documentation.',
-
-        footer_note: 'Minimalist academic homepage',
         btn_print: 'Print / Save as PDF',
         btn_top: 'Back to top ↑',
         toast_copied: 'Copied to clipboard',
